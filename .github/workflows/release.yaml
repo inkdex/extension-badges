@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 The Inkdex maintainers
+#
+# SPDX-License-Identifier: CC0-1.0
+
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  id-token: write # Lets npm verify the workflow, so no npm token is needed
+  issues: write # Lets release-please label its pull requests
+  pull-requests: write
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update Release Pull Request or Create GitHub Release
+        id: release
+        uses: googleapis/release-please-action@v5
+      - name: Checkout Branch
+        if: ${{ steps.release.outputs.release_created }}
+        uses: actions/checkout@v6
+      - name: Setup Node.js Environment
+        if: ${{ steps.release.outputs.release_created }}
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Install Dependencies
+        if: ${{ steps.release.outputs.release_created }}
+        run: npm ci
+      - name: Publish to npm
+        if: ${{ steps.release.outputs.release_created }}
+        run: npm publish

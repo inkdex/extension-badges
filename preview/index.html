@@ -1,0 +1,63 @@
+<!doctype html>
+<!--
+SPDX-FileCopyrightText: 2026 The Inkdex maintainers
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Extension Badges</title>
+    <style>
+      body {
+        max-width: 40rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        font-family: system-ui, sans-serif;
+      }
+      ul {
+        padding: 0;
+        list-style: none;
+      }
+      li {
+        margin: 0.75rem 0;
+      }
+      span {
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.25rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Extension Badges</h1>
+    <script type="module">
+      import * as groups from "./index.js";
+
+      for (const [group, badges] of Object.entries(groups)) {
+        const heading = document.createElement("h2");
+        heading.textContent = group;
+
+        const list = document.createElement("ul");
+        for (const [name, { label, textColor, backgroundColor }] of Object.entries(badges)) {
+          const badge = document.createElement("span");
+          badge.textContent = label;
+          badge.style.color = textColor;
+          badge.style.backgroundColor = backgroundColor;
+
+          const code = document.createElement("code");
+          code.textContent = `${group}.${name}`;
+
+          const item = document.createElement("li");
+          item.append(badge, " ", code);
+          list.append(item);
+        }
+
+        document.body.append(heading, list);
+      }
+    </script>
+  </body>
+</html>
